@@ -1,62 +1,3 @@
-/*
-PSEUDOCODE PROGRAM KASIR SEDERHANA
-
-DEKLARASI:
-    struct Barang
-        nama   : string
-        harga  : integer
-        jumlah : integer
-    belanja : array of Barang
-    total, bayar, kembalian : integer
-
-ALGORITMA:
-    MULAI
-    belanja <- daftar kosong
-
-    ULANGI
-        INPUT nama
-        JIKA nama = "" MAKA lanjut ke iterasi berikutnya
-        JIKA nama = "selesai" (tidak peka huruf besar/kecil) MAKA keluar perulangan
-
-        ULANGI
-            INPUT harga
-        SAMPAI harga berupa angka DAN harga >= 0
-        JIKA input berakhir MAKA SELESAI
-
-        ULANGI
-            INPUT jumlah
-        SAMPAI jumlah berupa angka DAN jumlah > 0
-        JIKA input berakhir MAKA SELESAI
-
-        tambahkan Barang{nama, harga, jumlah} ke belanja
-    SAMPAI pengguna selesai memasukkan barang
-
-    JIKA belanja kosong MAKA
-        OUTPUT "Belum ada barang yang dibeli."
-        SELESAI
-    AKHIR JIKA
-
-    total <- 0
-    OUTPUT "--- Struk ---"
-    UNTUK SETIAP item DI belanja
-        subtotal <- item.harga x item.jumlah
-        total <- total + subtotal
-        OUTPUT item.nama, item.jumlah, item.harga, subtotal
-    AKHIR UNTUK
-    OUTPUT "Total: ", total
-
-    ULANGI
-        INPUT bayar
-        JIKA bayar bukan angka ATAU bayar < total MAKA
-            OUTPUT "Uang tidak cukup."
-        AKHIR JIKA
-    SAMPAI bayar >= total
-
-    kembalian <- bayar - total
-    OUTPUT "Kembalian: ", kembalian
-    SELESAI
-*/
-
 package main
 
 import (
@@ -149,3 +90,59 @@ func main() {
 		break
 	}
 }
+
+// PROGRAM KasirSederhana
+// KAMUS
+//    Barang : record { nama : string, harga : integer, jumlah : integer }
+//    belanja : array of Barang
+//    nama : string
+//    harga, jumlah, subtotal, total, bayar, kembalian : integer
+// ALGORITMA
+//    belanja <- daftar kosong
+//    while true do
+//        input(nama)
+//        if nama = "" then
+//            lanjut ke iterasi berikutnya
+//        endif
+//        if lowercase(nama) = "selesai" then
+//            break
+//        endif
+//        while true do
+//            input(harga)
+//            if harga berupa angka and harga >= 0 then
+//                break
+//            endif
+//            output("Harga harus berupa angka.")
+//        endwhile
+//        while true do
+//            input(jumlah)
+//            if jumlah berupa angka and jumlah > 0 then
+//                break
+//            endif
+//            output("Jumlah minimal 1.")
+//        endwhile
+//        belanja <- belanja + Barang(nama, harga, jumlah)
+//    endwhile
+//    if panjang(belanja) = 0 then
+//        output("Belum ada barang yang dibeli.")
+//        stop
+//    endif
+//    total <- 0
+//    output("--- Struk ---")
+//    for each item in belanja do
+//        subtotal <- item.harga * item.jumlah
+//        total <- total + subtotal
+//        output(item.nama, item.jumlah, item.harga, subtotal)
+//    endfor
+//    output("Total: Rp", total)
+//    while true do
+//        input(bayar)
+//        if bayar < total then
+//            output("Uang tidak cukup.")
+//        else
+//            kembalian <- bayar - total
+//            output("Kembalian: Rp", kembalian)
+//            break
+//        endif
+//    endwhile
+// ENDPROGRAM
